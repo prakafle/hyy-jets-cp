@@ -1,0 +1,6 @@
+base: ml_multijet_lgatr_gpu.yaml
+name: lgatr_reco
+data:
+  level: reco_sig
+  h5: data/ml/signal_h0123j.h5
+  cache: data/ml/cplr_cache/signal_h0123j_reco_sig_sel.npz

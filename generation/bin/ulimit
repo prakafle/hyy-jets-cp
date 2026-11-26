@@ -1,0 +1,5 @@
+#!/bin/bash
+# MG5 runs "ulimit -n" as a program (combine_events); a missing program makes it assume 80 open files and
+# take the multi-file combine path, which in gridpack mode deletes the events before merging them
+# (MG5 3.5.5 bug, IndexError in unweight). This wrapper answers with the real shell limit.
+builtin ulimit "$@"

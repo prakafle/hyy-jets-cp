@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.root
+*.npz
+*.h5
+*.pt
+data/
+runs/
+outputs/
+.pytest_cache/

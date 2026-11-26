@@ -1,0 +1,19 @@
+! Pythia8 card: LO EW gamma gamma + 2 jets (p p > a a j j QCD 0), no merging, dipole recoil.
+
+! --- General ---
+Main:numberOfEvents      = -1
+HEPMCoutput:file         = hepmcremove   ! hepmc deleted after Delphes
+
+! --- A14 tune ---
+Tune:pp                  = 21
+
+! --- No matching ---
+JetMatching:merge        = off
+JetMatching:doFxFx       = off
+
+! --- UE and shower ---
+PartonLevel:MPI          = on
+SpaceShower:dipoleRecoil = on
+
+! --- Systematics ---
+SysCalc:fullCutVariation = off

@@ -1,0 +1,5 @@
+base: ml_multijet_lgatr_reco.yaml
+name: lgatr_reco_hsum2
+data:
+  h5: data/ml/hsum2/signal_h0123j.h5
+  cache: data/ml/cplr_cache/hsum2/signal_h0123j_reco_sig_sel.npz

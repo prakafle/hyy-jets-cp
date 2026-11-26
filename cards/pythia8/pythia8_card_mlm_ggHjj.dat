@@ -1,0 +1,35 @@
+! Pythia8 card: LO kT-MLM merging for ggF H + 2,3 jets (heftCP_hgaga_UFO), H decayed to gamma gamma here.
+! Run card: ickkw 1, xqcut 15, maxjetflavor 4, etaj 4.7.
+
+! --- General ---
+Main:numberOfEvents      = -1
+HEPMCoutput:file         = hepmcremove   ! hepmc deleted after Delphes
+
+! --- A14 tune ---
+Tune:pp                  = 21
+
+! --- Higgs decay: spin-0, isotropic; CP information is in the jets ---
+25:onMode                = off
+25:onIfMatch             = 22 22        ! BR forced to 1: rescale sigma offline
+
+! --- kT-MLM (MadGraph scheme) ---
+JetMatching:merge        = on
+JetMatching:doFxFx       = off
+JetMatching:scheme       = 1
+JetMatching:setMad       = off
+JetMatching:qCut         = 22.5         ! 1.5 * xqcut; below offline jet pT cut (30 GeV)
+JetMatching:coneRadius   = 1.0
+JetMatching:etaJetMax    = 4.5          ! not above etaj (4.7) of run_card
+JetMatching:nQmatch      = 4            ! same as maxjetflavor (4FS, b massive in model)
+JetMatching:clFact       = 1.0
+JetMatching:doShowerKt   = off
+JetMatching:exclusive    = 2            ! per event: exclusive if nParton < nJetMax, else inclusive
+JetMatching:nJet         = 2            ! informational only; MG scheme uses per-event parton count
+JetMatching:nJetMax      = 3            ! highest ME multiplicity (p p > h j j j)
+
+! --- UE and shower ---
+PartonLevel:MPI          = on
+SpaceShower:dipoleRecoil = off          ! default global recoil for ggF ISR
+
+! --- Systematics ---
+SysCalc:fullCutVariation = off

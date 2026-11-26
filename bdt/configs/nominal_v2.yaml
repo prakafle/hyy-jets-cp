@@ -1,0 +1,37 @@
+# Nominal setup: 300 fb-1, 120-130 GeV window.
+defaults: [base_v2.yaml]
+name: nominal_v2
+
+weights:
+  luminosity: 300000.0        # pb^-1 = 300 fb^-1: yields are expected events, Z the expected significance
+  negative: abs
+
+evaluation:
+  metric: asimov_z            # optimisation target of the (t1, t2) scan
+  mass_window: [120.0, 130.0]
+  signal_samples: [ggh_at1bt0]
+  n_thresholds: 101           # finer WP grid
+  min_bkg_mc_events: 20
+  min_signal_mc_events: 20
+  importance:
+    gain: true
+    permutation: true
+    permutation_max_events: 400000
+    shap: false
+
+features:
+  spectators:
+    - h_m
+    - h_pT
+    - phot1_pT
+    - phot2_pT
+    - dphi_jj_signed          # paper convention (reco_dphi_jj)
+    - dphi_jj_grp
+    - dphi_jj_grpfb
+    - j3_pT
+    - HT30
+    - pT_yyjj
+    - ptcl_dphi_jj            # truth
+    - oo1_rwgt                # truth (parton-level OO of the reweighted signal), -999 for other samples
+    - oo2_rwgt
+    - lhe_npartons

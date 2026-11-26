@@ -1,0 +1,31 @@
+base: phase2_reco.yaml
+data:
+  table: data/ml/sbcmp/table.npz
+  myy_blind: true
+  cross_fit: true
+  max_val: null                     # full validation fold
+output:
+  root: validation/ml_multijet/sbcmp/runs
+model:
+  kind: joint
+  target: fraction
+  d_model: 128
+  heads: 8
+  n_blocks: 4
+  n_cls_blocks: 2
+  pair_hidden: 64
+  ffn_mult: 4
+  head_hidden: [128, 64]
+  sb_parity: free
+train:
+  epochs: 30
+  batch_size: 2048
+  signal_fraction: 0.1               # about the natural signal share
+  sig_weight: 1.0
+  sb_weight: 1.0
+  lr: 3.0e-4
+  patience: 8
+  threads: 8
+  device: auto
+ensemble:
+  joint_seeds: [1, 2, 3, 4, 5]

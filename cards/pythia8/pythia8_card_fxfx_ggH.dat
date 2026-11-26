@@ -1,0 +1,63 @@
+! Pythia8 card: FxFx merging for ggF H + 0,1,2 jets at NLO (aMC@NLO LHE, HC_NLO_X0 heft), A14 FxFx prescription.
+! H decayed to gamma gamma here. Run card: ickkw 3, ptj 10 (qCutME), jetradius 1.0, maxjetflavor 5.
+
+! --- General ---
+HEPMCoutput:file         = hepmcremove
+
+! --- A14 tune ---
+Tune:pp                  = 21
+
+! --- Higgs decay: spin-0, isotropic; CP information is in the jets ---
+25:onMode                = off
+25:onIfMatch             = 22 22        ! BR forced to 1: rescale sigma offline
+TimeShower:QEDshowerByGamma = off        ! no gamma to f fbar splitting of the H photons in the shower
+
+! --- MC@NLO matching (MG5 aMC@NLO Pythia8 driver) ---
+TimeShower:pTmaxMatch    = 1            ! the LHE SCALUP is the shower starting scale
+SpaceShower:pTmaxMatch   = 1
+TimeShower:pTmaxFudge    = 1.
+SpaceShower:pTmaxFudge   = 1.
+TimeShower:globalRecoil  = on
+TimeShower:nMaxGlobalRecoil = 1
+TimeShower:globalRecoilMode = 2
+TimeShower:nMaxGlobalBranch = 1
+TimeShower:nPartonsInBorn   = -1
+TimeShower:limitPTmaxGlobal = on
+TimeShower:dampenBeamRecoil = on
+TimeShower:weightGluonToQuark = 1
+SpaceShower:rapidityOrder   = off
+TimeShower:MEcorrections = on           ! ME corrections in resonance decays only (MEextended off), arXiv:2308.06389
+TimeShower:MEextended    = off
+SpaceShower:MEcorrections = off
+
+! --- FxFx merging ---
+JetMatching:merge        = on
+JetMatching:doFxFx       = on
+JetMatching:scheme       = 1
+JetMatching:setMad       = off
+JetMatching:qCut         = 20.0         ! merging scale, below the analysis jet cut (30 GeV)
+JetMatching:qCutME       = 10.0         ! the run card ptj
+JetMatching:coneRadius   = 1.0
+JetMatching:etaJetMax    = 10.0
+JetMatching:nJetMax      = 2            ! highest NLO multiplicity (x0 j j)
+JetMatching:nQmatch      = 5            ! 5 flavours (maxjetflavor 5)
+JetMatching:jetAlgorithm = 2          ! kT merging (SlowJet), also imposed by the FxFx hook
+JetMatching:slowJetPower = 1
+JetMatching:eTjetMin     = 20.0       ! equal to qCut
+
+! --- UE ---
+PartonLevel:MPI          = on
+
+! --- Decays, hadronisation and SM parameters ---
+ParticleDecays:limitTau0 = on           ! particles with c tau above tau0Max (mm) stay stable (K0S, Lambda)
+ParticleDecays:tau0Max   = 10.0
+StringFragmentation:stopMass = 1.0
+TimeShower:recoilStrategyRF  = 1
+6:m0                     = 172.5
+23:m0                    = 91.1876
+23:mWidth                = 2.4952
+24:m0                    = 80.399
+24:mWidth                = 2.085
+StandardModel:sin2thetaW    = 0.23113
+StandardModel:sin2thetaWbar = 0.23146
+Main:timesAllowErrors    = 500

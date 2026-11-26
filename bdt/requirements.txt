@@ -1,0 +1,14 @@
+# Tested versions. Also runs in the LCG_105 view (Python 3.9, pandas 1.5, uproot 4.3, awkward 1.10, xgboost 2.0).
+numpy==1.23.5
+pandas==2.3.0
+uproot==5.6.9
+awkward==2.8.12
+xgboost==2.1.4
+scikit-learn==1.2.2
+scipy==1.13.1
+matplotlib==3.9.4
+pyyaml==6.0.2
+# optional
+shap==0.49.1
+# dev
+pytest==8.4.2

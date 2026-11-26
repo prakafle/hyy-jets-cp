@@ -1,0 +1,21 @@
+# Strategy B: chained binary BDTs, fully in memory.
+#   stage 1: ggH vs aajj            (trained on all events)
+#   stage 2: ggH vs VBF             (trained on events with s1 >= t1_train, all processes)
+# Each fold gets its own chain (stage1_i, stage2_i) trained only on folds != i.
+defaults: [base.yaml, model_xgb.yaml]
+name: strategy_b_chained
+
+strategy:
+  type: chained
+  signal_class: ggh
+  stage1:
+    background: [aajj]
+  stage2:
+    background: [vbf]
+    include_aajj_in_training: false   # true: surviving aajj also labelled background
+  t1_train:
+    # optimise: maximise the stage-1 metric (ggH vs stage-1 backgrounds, in the mass
+    #           window) on out-of-fold stage-1 scores (the legacy procedure)
+    # fixed:    use `value`
+    mode: optimise
+    value: 0.5

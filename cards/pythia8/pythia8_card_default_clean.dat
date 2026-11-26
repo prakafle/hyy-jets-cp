@@ -1,0 +1,11 @@
+! Stock-style MG5 Pythia8 default card, copied to <proc>/Cards/pythia8_card_default.dat after 'output'.
+! MG5 uses that file as defaults and as the template of the written card. No equals signs in comments.
+Main:numberOfEvents      = -1
+HEPMCoutput:file         = hepmc.gz
+JetMatching:qCut         = -1.0
+JetMatching:doShowerKt   = off
+JetMatching:nJetMax      = -1
+Merging:TMS              = -1.0
+Merging:Process          = <set_by_user>
+Merging:nJetMax          = -1
+SysCalc:fullCutVariation = off

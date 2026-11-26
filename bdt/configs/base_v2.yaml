@@ -1,0 +1,78 @@
+# Settings for the FilterH_v2 slims; overrides base.yaml.
+defaults: [base.yaml]
+name: base_v2
+
+samples_file: samples_v2.yaml
+
+input:
+  format: v2                  # FilterH_v2 slim: tree Events + Metadata (io/v2.py); input.branches is ignored
+  step_size: 200000
+  # max_events_per_sample: 50000   # quick looks only (normalisation still uses all N_LHE)
+
+selection:
+  require: pass_reco              # HGam-like reco selection of FilterH_v2 (reco_stage == 4)
+  diphoton_mass: [105.0, 160.0]   # on reco_m_yy (exclusive); the evaluation window is evaluation.mass_window
+  jet: {min_pt: 30.0, max_abs_y: 4.4, min_count: 2}   # analysis jets, as FilterH_v2's nj30 / high-level variables
+
+features:
+  # no h_m: it would sculpt the background m_yy shape. j*_ptd / j*_girth need PileUpJetID in the Delphes card.
+  train:
+    - min_deltaR_aj
+    - deta_j1j2
+    - dphi_jj_h
+    - relpT_a1
+    - relpT_a2
+    - rel_pTt_yy
+    - zeppenfeld_var
+    - cosTS_yy_jj
+    - j1_eta
+    - j2_eta
+    - m_jj
+    - j1_pT
+    - j2_pT
+    - N_j
+    - j1_m
+    - j2_m
+    - j1_ncharged
+    - j2_ncharged
+    - j1_nneutral
+    - j2_nneutral
+    - j1_cef
+    - j2_cef
+    - j1_ptd
+    - j2_ptd
+    - j1_girth
+    - j2_girth
+  # carried along for plots / CP studies; never used for training
+  spectators:
+    - h_m
+    - h_pT
+    - phot1_pT
+    - phot2_pT
+    - dphi_jj_signed          # paper convention (reco_dphi_jj)
+    - dphi_jj_grp             # grouped fwd/bwd of y_yy (-999 without a jet on each side)
+    - dphi_jj_grpfb           # grouped, else dphi_jj_signed
+    - j3_pT
+    - HT30
+    - pT_yyjj
+    - ptcl_dphi_jj            # truth
+    - hs_dphi_jj_signed       # truth
+    - oo1_rwgt                # truth, signal only (-999 otherwise)
+    - oo2_rwgt
+    - j1_flavor               # truth label
+    - j2_flavor
+
+folds:
+  mode: kfold
+  k: 5
+  key: event                  # (job_id, event_index): CP-hypothesis copies of a signal event share a fold
+
+weights:
+  normalisation: n_lhe        # br * w / sum over the sample's files of Metadata.n_lhe  ->  sum = sigma x eff (pb)
+  luminosity: 1.0             # pb^-1; e.g. 300000 for 300 fb^-1
+  negative: abs               # training weights only: |w| (LHE weights are ~0.06% negative; XGBoost >= 2
+                              # rejects negative weights). Evaluation always uses the signed weights.
+
+evaluation:
+  mass_window: [121.0, 129.0]
+  signal_samples: [ggh_at1bt0]

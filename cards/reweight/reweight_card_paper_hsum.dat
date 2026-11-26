@@ -1,0 +1,22 @@
+# MG5 LO reweighting of the heftCP_hgaga_UFO couplings (HCPCOUPL 1 = at, 2 = bt), summed over helicities
+# ("change helicity False" must precede the launch lines). Generated at (1,1), reweighted to the morphing basis
+# (1,0), (0,1), (1,1) and to (0.3, 0.5) as a closure check.
+change helicity False
+# bt = -0.0 for the (1,0) point: the PY8 interface names HepMC weights after this text, and identical names
+# for (1,0) and (0,1) corrupt the HepMC output.
+
+launch --rwgt_name=at1p00_bt0p00
+set HCPCOUPL 1 1.0
+set HCPCOUPL 2 -0.0
+
+launch --rwgt_name=at0p00_bt1p00
+set HCPCOUPL 1 0.0
+set HCPCOUPL 2 1.0
+
+launch --rwgt_name=at1p00_bt1p00
+set HCPCOUPL 1 1.0
+set HCPCOUPL 2 1.0
+
+launch --rwgt_name=at0p30_bt0p50
+set HCPCOUPL 1 0.3
+set HCPCOUPL 2 0.5

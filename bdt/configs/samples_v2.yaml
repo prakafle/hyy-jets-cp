@@ -1,0 +1,105 @@
+# FilterH_v2 slims, reco level, no pile-up. data_dir is relative to this file.
+#
+# Weight per event (pb) = br x w / sum(Metadata.n_lhe) x prod(weight_factors[entry]) x scale   (x weights.luminosity)
+#   weight: a branch name, or {morph: [at, bt], cap: 50} = at^2 E + bt^2 O + at bt I of the capped basis
+#   weight_factors: per-entry arrays (NLO r of the signal, Sherpa r of the continuum); paths relative to this file.
+#   scale: F_PH = 0.884 on every sample (reco photon efficiency, Delphes -> public Run-3 C_F), times
+#     ggF signal: K = 2.8052 (NLO/LO) x 1.4775 (N3LO/NLO) = 4.1446  ->  3.66386
+#     continuum:  Sherpa-normalised, x public ATLAS diphoton data / Sherpa 1.16940 (HEPData ins1887997)  ->  1.03375;
+#                 the gamma-jet fakes follow it.
+# Classes: ggh | aajj (yy jj QCD and EW, gamma-jet fakes) | vbf (VBF, VH, ttH).
+# train: false -> scored and evaluated, never trained on (the CP copies are the same events as ggh_at1bt0).
+
+data_dir: ../../data/slim
+
+samples:
+  ggh_at1bt0:
+    process: ggh
+    files: [signal_h0123j_v2_merged_259jobs_20261003.root]
+    weight: {morph: [1, 0], cap: 50}
+    weight_factors: [{npz: ../inputs/weight_factors/signal_h0123j_nlo.npz, key: r_ml}]
+    scale: 3.66386
+    br: 2.27e-3
+    train: true
+    metadata: {at: 1, bt: 0}
+
+  ggh_at1bt1:
+    process: ggh
+    files: [signal_h0123j_v2_merged_259jobs_20261003.root]
+    weight: {morph: [1, 1], cap: 50}
+    weight_factors: [{npz: ../inputs/weight_factors/signal_h0123j_nlo.npz, key: r_ml}]
+    scale: 3.66386
+    br: 2.27e-3
+    train: false
+    metadata: {at: 1, bt: 1}
+
+  ggh_at0bt1:
+    process: ggh
+    files: [signal_h0123j_v2_merged_259jobs_20261003.root]
+    weight: {morph: [0, 1], cap: 50}
+    weight_factors: [{npz: ../inputs/weight_factors/signal_h0123j_nlo.npz, key: r_ml}]
+    scale: 3.66386
+    br: 2.27e-3
+    train: false
+    metadata: {at: 0, bt: 1}
+
+  ggh_at1btm1:
+    process: ggh
+    files: [signal_h0123j_v2_merged_259jobs_20261003.root]
+    weight: {morph: [1, -1], cap: 50}
+    weight_factors: [{npz: ../inputs/weight_factors/signal_h0123j_nlo.npz, key: r_ml}]
+    scale: 3.66386
+    br: 2.27e-3
+    train: false
+    metadata: {at: 1, bt: -1}
+
+  aajj:
+    process: aajj
+    files: [bkg_aajj_v2_merged.root]
+    weight: w_nominal
+    weight_factors: [{npz: ../inputs/weight_factors/bkg_aajj_sherpa.npz, key: r_sherpa}]
+    scale: 1.03375
+    br: 1.0
+    metadata: {at: 1, bt: 0}
+
+  aajj_ew:
+    process: aajj
+    files: [bkg_aajj_ew_all_v2_merged.root]
+    weight: w_nominal
+    scale: 0.884
+    br: 1.0
+    metadata: {at: 1, bt: 0}
+
+  fakes:
+    process: aajj
+    files: [bkg_ajj_v2_merged.root]
+    weight: w_nominal
+    fake: {r: 0.9, eps: flat}
+    normalise_to: {sample: aajj, fraction: 0.2363405}   # gamma-jet / gamma-gamma = 18.6 / 78.7 (arXiv:1802.04146)
+    scale: 1.03375
+    br: 1.0
+    metadata: {at: 1, bt: 0}
+
+  vbf:
+    process: vbf
+    files: [bkg_vbf_v2_merged.root]
+    weight: w_nominal
+    scale: 0.884
+    br: 2.27e-3
+    metadata: {at: 1, bt: 0}
+
+  vh:
+    process: vbf              # VBF, VH and ttH form one background class ("other Higgs")
+    files: [bkg_vh_v2_merged.root]
+    weight: w_nominal
+    scale: 0.884
+    br: 2.27e-3
+    metadata: {at: 1, bt: 0}
+
+  tth:
+    process: vbf
+    files: [bkg_tth_v2_merged.root]
+    weight: w_nominal
+    scale: 0.884
+    br: 2.27e-3
+    metadata: {at: 1, bt: 0}

@@ -1,0 +1,109 @@
+# Shared settings for every run. Strategy configs inherit this via `defaults:`.
+# Paths in `defaults` and `samples_file` are relative to this file's directory.
+
+name: base
+seed: 42
+
+samples_file: samples.yaml
+
+input:
+  tree: Events
+  step_size: 200000            # entries read per uproot chunk (bounds memory)
+  # analysis name -> ROOT branch name
+  branches:
+    jet_pt: jet_pt
+    jet_eta: jet_eta
+    jet_phi: jet_phi
+    jet_m: jet_m
+    phot_pt: phot_pt
+    phot_eta: phot_eta
+    phot_phi: phot_phi
+    phot_e: phot_e
+    incoming_pid: incoming_pid
+    incoming_pt: incoming_pt
+    incoming_eta: incoming_eta
+    incoming_phi: incoming_phi
+    hsjet_pid: hsjet_pid
+    hsjet_pt: hsjet_pt
+    hsjet_eta: hsjet_eta
+    hsjet_phi: hsjet_phi
+    hsjet_m: hsjet_m
+    higgs_pid: higgs_pid
+    higgs_pt: higgs_pt
+    higgs_eta: higgs_eta
+    higgs_phi: higgs_phi
+    higgs_m: higgs_m
+    hphot_pid: hphot_pid
+    hphot_pt: hphot_pt
+    hphot_eta: hphot_eta
+    hphot_phi: hphot_phi
+    hphot_e: hphot_e
+    event_weight: eventWeight
+    eventNumber: eventNumber
+
+selection:
+  photon: {min_pt: 25.0, max_abs_eta: 4.5, min_count: 2}
+  jet:    {min_pt: 25.0, max_abs_eta: 4.5, min_count: 2}
+  diphoton_mass: [110.0, 140.0]  # exclusive window, as in the notebooks
+  jet_ordering: pt               # pt | eta  (j1/j2 = leading two after ordering)
+
+features:
+  # BDT inputs (the list used in both legacy notebooks)
+  train:
+    - min_deltaR_aj
+    - deta_j1j2
+    - dphi_jj_h
+    - relpT_a1
+    - relpT_a2
+    - rel_pTt_yy
+    - zeppenfeld_var
+    - cosTS_yy_jj
+    - j1_eta
+    - j2_eta
+    - m_jj
+    - j1_pT
+    - j2_pT
+    - N_j
+    - h_m
+  # carried along for plots / CP studies; never used for training
+  spectators:
+    - dphi_j1j2
+    - dphi_jj_signed_eta
+    - hs_dphi_jj_signed_eta
+    - phot1_pT
+    - phot2_pT
+    - h_pT
+  dtype: float32
+
+folds:
+  mode: kfold                 # kfold | holdout (holdout = legacy random 75/25 split)
+  k: 5
+  test_fraction: 0.25         # holdout only
+
+weights:
+  # none     : use eventWeight as stored (legacy behaviour; sums grow with #files)
+  # per_file : divide by #files loaded per sample -> sum(w) = sigma x efficiency
+  normalisation: per_file
+  luminosity: 1.0             # multiplies every weight (Z scales as sqrt(lumi))
+  training: balance_classes   # balance_classes | raw
+  negative: keep              # keep | abs | zero  (training weights only)
+
+evaluation:
+  metric: s_over_sqrt_sb      # optimisation target: s_over_sqrt_b | s_over_sqrt_sb | asimov_z
+  mass_window: [121.0, 129.0] # applied on h_m for final yields
+  # Samples whose (normalised) weights define the signal yield.
+  # Several samples are averaged (each is an alternative CP hypothesis).
+  # Use `all` for the sum over every ggH sample (legacy behaviour).
+  signal_samples: [ggh_at1bt0]
+  n_thresholds: 51            # scan grid per axis, on [0, 1]
+  min_bkg_mc_events: 20       # WPs with fewer raw background MC events are ignored
+  min_signal_mc_events: 20
+  importance:
+    gain: true
+    permutation: true
+    permutation_max_events: 400000
+    shap: false
+    shap_max_events: 20000
+
+output:
+  runs_dir: runs

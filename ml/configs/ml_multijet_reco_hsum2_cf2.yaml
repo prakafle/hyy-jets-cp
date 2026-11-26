@@ -1,0 +1,4 @@
+base: ml_multijet_reco_hsum2.yaml
+name: part_reco_hsum2_cf2
+data:
+  splits: {train: [0, 3, 4], val: [1], test: [2]}

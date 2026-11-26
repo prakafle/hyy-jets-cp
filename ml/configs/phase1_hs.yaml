@@ -1,0 +1,29 @@
+name: phase1_hs
+data:
+  sample: signal_h0123j
+  h5: data/ml/signal_h0123j_hard.h5
+  slim: data/slim/signal_h0123j_v2_merged.root
+  cache: data/ml/cplr_cache/signal_h0123j_hard_sel.npz
+  selection: {min_partons: 2, parton_pt_min: 30.0, parton_absy_max: 4.4}
+  splits: {train: [0, 1, 2], val: [3], test: [4]}
+  max_train: 300000
+  max_val: 60000
+model:
+  kind: morphing
+  target: fraction
+  d_model: 64
+  heads: 4
+  n_blocks: 3
+  n_cls_blocks: 1
+  pair_hidden: 32
+  ffn_mult: 2
+  head_hidden: [64, 32]
+train:
+  epochs: 12
+  batch_size: 1024
+  lr: 1.0e-3
+  patience: 4
+  threads: 1
+ensemble:
+  morphing_seeds: [1, 2, 3, 4, 5]
+  carl_seeds: [1, 2, 3]

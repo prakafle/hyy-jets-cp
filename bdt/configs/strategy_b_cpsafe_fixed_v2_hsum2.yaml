@@ -1,0 +1,4 @@
+# As strategy_b_cpsafe_fixed_v2.yaml with the helicity-summed CP weights.
+defaults: [strategy_b_cpsafe_fixed_v2.yaml]
+name: chained_cpsafe_fixed_v2_hsum2
+samples_file: samples_v2_cpmix_hsum2.yaml

@@ -1,0 +1,14 @@
+base: sbcmp_base.yaml
+name: sb_lgatr
+model:
+  backbone: lgatr
+  lgatr: {hidden_mv: 16, hidden_s: 32, n_blocks: 6, heads: 4, out_mv: 8, out_s: 16}
+  head_hidden: [64, 32]
+data:
+  max_val: 400000
+train:
+  epochs: 15
+  patience: 6
+  sig_weight: 0.0
+  lr: 5.0e-4
+  max_steps_per_epoch: 1500

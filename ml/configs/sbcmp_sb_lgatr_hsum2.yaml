@@ -1,0 +1,4 @@
+base: sbcmp_sb_lgatr.yaml
+name: sb_lgatr_hsum2
+data:
+  table: data/ml/sbcmp/table_hsum2.npz

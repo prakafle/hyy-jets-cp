@@ -1,0 +1,42 @@
+name: phase2_reco
+data:
+  cross_fit: true
+  level: reco
+  samples_yaml: analysis/bdt/configs/samples_v2_cpmix_bkgx3.yaml
+  cache_dir: data/ml/cplr_cache/reco_v1
+  signal: ggh_at1bt0
+  classes:
+    - {name: continuum, samples: [aajj, aajj_b2, aajj_b3, aajj_ew, fakes, fakes_b2], free: true}
+    - {name: higgs_other, samples: [vbf, vh, tth], free: false}
+  tokens:
+    - {name: photon, aux: []}
+    - {name: diphoton, aux: []}
+    - {name: jet, aux: [ptd, girth, cef, ncharged, nneutral, btag, fracpt0, fracpt1]}
+    - {name: met, aux: []}
+    - {name: lepton, aux: []}
+  splits: {train: [0, 1, 2], val: [3], test: [4]}
+  max_train: null
+  max_val: 400000
+physics:
+  k_factor: 1.0
+  lumis_fb: [300.0, 3000.0]
+model:
+  kind: joint
+  target: fraction
+  d_model: 64
+  heads: 4
+  n_blocks: 3
+  n_cls_blocks: 1
+  pair_hidden: 32
+  ffn_mult: 2
+  head_hidden: [64, 32]
+train:
+  epochs: 12
+  batch_size: 1024
+  signal_fraction: 0.5
+  sb_weight: 1.0
+  lr: 1.0e-3
+  patience: 4
+  threads: 1
+ensemble:
+  joint_seeds: [1, 2, 3, 4, 5]

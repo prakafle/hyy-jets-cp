@@ -1,0 +1,43 @@
+# Legacy FilterH ntuples. `process` groups samples into classes; `files` is a pattern with {i} and an inclusive
+# `indices` range, or a list. `metadata` columns are attached to every event; `scale` multiplies the weights.
+
+data_dir: ../../data/legacy
+
+samples:
+  aajj:
+    process: aajj
+    pattern: an_2026_07_08_bkg_aajj_pythia_on_delphes_on_{i}_with_OOs.root
+    indices: [1, 30]
+    metadata: {at: 1, bt: 0}
+
+  vbf_vh:
+    process: vbf
+    pattern: an_2026_07_08_bkg_vbf_vh_pythia_on_delphes_on_{i}_with_OOs.root
+    indices: [1, 10]
+    metadata: {at: 1, bt: 0}
+
+  ggh_at1bt0:
+    process: ggh
+    pattern: an_2026_07_08_signal_BDT_training_at1bt0_reweight_pythia_on_reweight_on_delphes_on_{i}_with_OOs.root
+    indices: [1, 10]
+    metadata: {at: 1, bt: 0}
+
+  ggh_at1bt1:
+    process: ggh
+    pattern: an_2026_07_08_signal_BDT_training_at1bt1_reweight_pythia_on_reweight_on_delphes_on_{i}_with_OOs.root
+    indices: [1, 10]
+    metadata: {at: 1, bt: 1}
+
+  ggh_at0bt1:
+    process: ggh
+    pattern: an_2026_07_08_signal_BDT_training_at0bt1_reweight_pythia_on_reweight_on_delphes_on_{i}_with_OOs.root
+    indices: [1, 10]
+    metadata: {at: 0, bt: 1}
+
+  # independent at1bt1 production, cross-check only
+  ggh_at1bt1_indep:
+    enabled: false
+    process: ggh
+    pattern: an_2026_07_08_signal_at1bt1_reweight_pythia_on_reweight_on_delphes_on_{i}_with_OOs.root
+    indices: [1, 10]
+    metadata: {at: 1, bt: 1}

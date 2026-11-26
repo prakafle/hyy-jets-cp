@@ -1,0 +1,8 @@
+# Chained BDT with the CP-safe features and CP-mixed signal training.
+defaults: [strategy_b_chained.yaml, nominal_v2.yaml, features_cpsafe_fixed.yaml]
+name: chained_cpsafe_fixed_v2
+samples_file: samples_v2_cpmix.yaml
+features:
+  spectators: [h_m, h_pT, phot1_pT, phot2_pT, dphi_jj_signed, dphi_jj_grp, dphi_jj_grpfb, j3_pT, HT30, pT_yyjj,
+               ptcl_dphi_jj, oo1_rwgt, oo2_rwgt, lhe_npartons,
+               m_jj, deta_j1j2, eta_spread_j, j1_pT, j2_pT, N_j, j1_eta, j2_eta, zeppenfeld_var]

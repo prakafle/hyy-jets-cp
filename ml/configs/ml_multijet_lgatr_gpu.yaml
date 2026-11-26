@@ -1,0 +1,22 @@
+base: phase1_hs.yaml
+data:
+  max_train: null
+  max_val: 100000
+model:
+  kind: morphing
+  target: fraction
+  backbone: lgatr
+  lgatr: {hidden_mv: 16, hidden_s: 32, n_blocks: 6, heads: 4, out_mv: 8, out_s: 16}
+  head_hidden: [64, 32]
+train:
+  epochs: 30
+  batch_size: 1024
+  lr: 5.0e-4
+  patience: 5
+  threads: 8
+  device: auto
+output:
+  root: validation/ml_multijet/runs
+ensemble:
+  morphing_seeds: [1, 2, 3, 4, 5]
+  carl_seeds: []

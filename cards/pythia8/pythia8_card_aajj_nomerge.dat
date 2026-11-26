@@ -1,0 +1,24 @@
+! ====================================================================
+! Pythia8 card: DIAGNOSTIC LO QCD gamma gamma + 2 jets (p p > a a j j), NO merging.
+! Used only to test whether the kT-MLM merging of bkg_aajj suppresses wide-rapidity jets
+! (private step 19: MG5 has far fewer large |dy_jj| events than Sherpa MEPS@NLO).
+! Global recoil (QCD process). Passed explicitly so that the FxFx-edited template is NOT used.
+! ====================================================================
+
+! --- General ---
+Main:numberOfEvents      = -1
+HEPMCoutput:file         = hepmcremove   ! hepmc deleted after Delphes
+
+! --- ATLAS A14 tune ---
+Tune:pp                  = 21
+
+! --- No matching (explicit: the template card has matching settings) ---
+JetMatching:merge        = off
+JetMatching:doFxFx       = off
+
+! --- UE and shower ---
+PartonLevel:MPI          = on
+SpaceShower:dipoleRecoil = off          ! default global recoil (QCD process)
+
+! --- Systematics ---
+SysCalc:fullCutVariation = off

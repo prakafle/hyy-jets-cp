@@ -1,0 +1,22 @@
+! Pythia8 card: LO ttH, no merging; tops decay inclusively, H to gamma gamma.
+
+! --- General ---
+Main:numberOfEvents      = -1
+HEPMCoutput:file         = hepmcremove   ! hepmc deleted after Delphes
+
+! --- A14 tune ---
+Tune:pp                  = 21
+
+! --- Higgs decay ---
+25:onMode                = off
+25:onIfMatch             = 22 22        ! BR forced to 1: rescale sigma offline
+
+! --- No matching ---
+JetMatching:merge        = off
+JetMatching:doFxFx       = off
+
+! --- UE and shower ---
+PartonLevel:MPI          = on
+
+! --- Systematics ---
+SysCalc:fullCutVariation = off

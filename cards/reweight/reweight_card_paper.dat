@@ -1,0 +1,23 @@
+# MG5 LO reweighting of heftCP_hgaga_UFO couplings (BLOCK HCPCOUPL: 1 = at, 2 = bt)
+# Paper production: base point (1, 1) reweighted to the morphing basis (1,0), (0,1), (1,1)
+# plus (0.3, 0.5) as a closure check of rwgt_weights.morph().
+# bt = -0.0 (not 0.0) for at1p00_bt0p00: MG5aMC_PY8_interface also names each HepMC weight
+# after its description text; (1,0) and (0,1) would both give "0.0 # orig: 1.0" and collide,
+# which corrupts the HepMC event record (Delphes: invalid event format).
+# at1p00_bt1p00 equals the central weight; it is kept so that BASIS in rwgt_weights.py exists.
+
+launch --rwgt_name=at1p00_bt0p00
+set HCPCOUPL 1 1.0
+set HCPCOUPL 2 -0.0
+
+launch --rwgt_name=at0p00_bt1p00
+set HCPCOUPL 1 0.0
+set HCPCOUPL 2 1.0
+
+launch --rwgt_name=at1p00_bt1p00
+set HCPCOUPL 1 1.0
+set HCPCOUPL 2 1.0
+
+launch --rwgt_name=at0p30_bt0p50
+set HCPCOUPL 1 0.3
+set HCPCOUPL 2 0.5

@@ -1,0 +1,9 @@
+# CP-safe training features (no azimuthal jet information).
+features:
+  train: [
+    min_deltaR_aj, deta_j1j2, relpT_a1, relpT_a2, rel_pTt_yy, zeppenfeld_var, cosTS_yy_jj,
+    j1_eta, j2_eta, m_jj, j1_pT, j2_pT, N_j,
+    j1_m, j2_m, j1_ncharged, j2_ncharged, j1_nneutral, j2_nneutral, j1_cef, j2_cef, j1_ptd, j2_ptd, j1_girth, j2_girth,
+    HT30, pT_yyjj, m_yyjj,
+    asymmetry_jj, pt_balance_yyjj_fixed, centrality_yy, has_jet3, pt_ratio_j1j2, eta_spread_j, activity_ratio_fixed
+  ]

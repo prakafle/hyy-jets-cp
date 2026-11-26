@@ -1,0 +1,11 @@
+base: phase1_hs.yaml
+name: part_reco
+data:
+  level: reco_sig
+  h5: data/ml/signal_h0123j.h5
+  cache: data/ml/cplr_cache/signal_h0123j_reco_sig_sel.npz
+output:
+  root: validation/ml_multijet/runs
+ensemble:
+  morphing_seeds: [1, 2, 3, 4, 5]
+  carl_seeds: []

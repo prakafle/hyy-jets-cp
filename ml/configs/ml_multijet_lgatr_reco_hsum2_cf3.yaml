@@ -1,0 +1,4 @@
+base: ml_multijet_lgatr_reco_hsum2.yaml
+name: lgatr_reco_hsum2_cf3
+data:
+  splits: {train: [0, 1, 4], val: [2], test: [3]}

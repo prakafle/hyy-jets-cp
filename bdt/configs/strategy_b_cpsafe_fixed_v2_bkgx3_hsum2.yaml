@@ -1,0 +1,4 @@
+# Scoring config (score_run.py): all background MC batches, helicity-summed CP weights.
+defaults: [strategy_b_cpsafe_fixed_v2_hsum2.yaml]
+name: chained_cpsafe_fixed_v2_bkgx3_hsum2
+samples_file: samples_v2_cpmix_bkgx3_hsum2.yaml
